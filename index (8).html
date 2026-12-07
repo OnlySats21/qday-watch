@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>₿ Q-Day Watch | Bitcoin vs. Quantum &amp; AI</title>
+<meta name="description" content="Can quantum computers or AI break Bitcoin? Scan your address for quantum exposure, track the race, and see who is building Bitcoin's defense. Free tool by @aastack.">
+<meta property="og:title" content="₿ Q-Day Watch | Bitcoin vs. Quantum & AI">
+<meta property="og:description" content="Scan your Bitcoin address for quantum exposure. Track the race. Help defend the network.">
+<meta name="theme-color" content="#0b0a09">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, serious briefing — editorial, never hype
+   IDEA: a printed intelligence report on Bitcoin's quantum risk
+   PICTURE: a quiet cream lattice sphere around a matte ₿ core
+   COLOUR: warm black, cream ink, Bitcoin orange as the single accent
+   TYPE: Instrument Serif · Barlow Condensed labels · Inter · JetBrains Mono */
+:root{
+  --void:#0b0a09; --deep:#100f0d; --panel:#12110f; --edge:rgba(236,228,212,.11);
+  --ink:#ece4d4; --mute:#9d968a; --dim:#6c665e;
+  --cy:#ece4d4; --vi:#8c857a; --vi2:#c9c0b0; --org:#F7931A; --org2:#F7931A;
+  --good:#7fb894; --bad:#d9654f; --warn:#cfa956;
+  --head:'Instrument Serif',Georgia,serif; --cond:'Barlow Condensed',sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{background:var(--void);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--cy);text-decoration:none}
+::selection{background:var(--org);color:#000}
+
+/* ambient background: dot grid + drifting auroras + scanlines + noise */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(140,170,255,.13) 1px,transparent 1.2px);background-size:26px 26px;mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 30%,transparent 100%)}
+.bg::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+.aur{position:absolute;border-radius:50%;filter:blur(90px);opacity:.38;animation:drift 22s ease-in-out infinite alternate}
+.a1{width:620px;height:620px;background:#2a1a8f;top:-160px;left:-140px}
+.a2{width:520px;height:520px;background:#0b5a74;top:30%;right:-180px;animation-delay:-8s}
+.a3{width:460px;height:460px;background:#7a3a05;bottom:-180px;left:20%;opacity:.22;animation-delay:-14s}
+@keyframes drift{to{transform:translate(80px,60px) scale(1.15)}}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 22px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:rgba(3,4,10,.62);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid var(--edge)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:14px}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--head);font-size:14px;letter-spacing:2px;color:var(--ink)}
+.mark{position:relative;width:30px;height:30px;display:grid;place-items:center;font-family:var(--head);font-size:13px;color:#000;background:var(--org);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);box-shadow:0 0 22px var(--org)}
+.brand em{font-style:normal;color:var(--org)}
+.live{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:12.5px;color:var(--mute)}
+.live b{color:var(--ink);font-weight:700}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 10px var(--good);display:inline-block;animation:beat 1.6s infinite;margin-right:6px}
+@keyframes beat{50%{opacity:.3}}
+.tick{position:sticky;top:60px;z-index:29;display:flex;align-items:center;height:38px;background:rgba(5,7,16,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--edge);font-family:var(--mono);font-size:12.5px;overflow:hidden}
+.tl0{flex:none;height:100%;display:flex;align-items:center;gap:8px;padding:0 14px;background:var(--org);color:#120800;font-weight:700;letter-spacing:1.5px;font-size:11.5px}
+.tl0::before{content:"";width:7px;height:7px;border-radius:50%;background:#120800;animation:beat 1.2s infinite}
+.tvp{flex:1;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.ttr{display:flex;gap:44px;width:max-content;white-space:nowrap;padding-left:20px;color:#c8cee2}
+.ttr.run{animation:mar var(--dur,80s) linear infinite}
+.ttr:hover{animation-play-state:paused}
+.ttr a{color:#c8cee2}.ttr a:hover{color:var(--cy)}
+.ttr em{font-style:normal;color:var(--cy);margin-right:8px}
+@keyframes mar{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg"><div class="aur a1"></div><div class="aur a2"></div><div class="aur a3"></div></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Q-Day Watch home"><svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#ece4d4" stroke-width="1"/><ellipse cx="16" cy="16" rx="13" ry="5" fill="none" stroke="#ece4d4" stroke-opacity=".45" stroke-width="1" transform="rotate(-28 16 16)"/><circle cx="16" cy="16" r="2.4" fill="#F7931A"/><circle cx="27.4" cy="10" r="1.6" fill="#ece4d4"/></svg><span class="wm">Q-Day <i>Watch</i></span><span class="by">by PlebCC</span></a>
+    <div class="live"><span><span class="dot"></span>LIVE</span><span>BTC <b id="btc">—</b></span></div>
+  </div>
+</header>
+<div class="tick"><span class="tl0">LIVE WIRE</span><div class="tvp"><div class="ttr" id="ttr"><span>Loading the latest Bitcoin quantum headlines…</span></div></div></div>
+
+<main class="wrap">
+
+<style>
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:center;min-height:calc(100vh - 60px);padding:40px 0 30px}
+.kicker{font-family:var(--mono);font-size:12.5px;color:var(--cy);letter-spacing:1px;display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.kicker::before{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--cy))}
+h1{font-family:var(--head);font-weight:400;font-size:clamp(30px,4.6vw,58px);line-height:1.12;letter-spacing:-.5px;text-transform:uppercase;text-wrap:balance}
+h1 .q{position:relative;display:inline-block;background:linear-gradient(100deg,var(--cy),var(--vi2) 55%,var(--vi));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .q::before,h1 .q::after{content:attr(data-t);position:absolute;left:0;top:0;-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0}
+h1 .q::before{background:linear-gradient(90deg,#ff2fd0,#ff2fd0);animation:g1 5s infinite steps(1)}
+h1 .q::after{background:linear-gradient(90deg,var(--cy),var(--cy));animation:g2 5s infinite steps(1)}
+@keyframes g1{0%,93%,100%{opacity:0}94%{opacity:.8;transform:translate(-3px,1px);clip-path:inset(10% 0 55% 0)}96%{opacity:.8;transform:translate(3px,-1px);clip-path:inset(60% 0 8% 0)}}
+@keyframes g2{0%,93%,100%{opacity:0}95%{opacity:.8;transform:translate(3px,0);clip-path:inset(30% 0 40% 0)}97%{opacity:.8;transform:translate(-2px,1px);clip-path:inset(75% 0 2% 0)}}
+h1 .b{color:var(--org);text-shadow:0 0 40px rgba(247,147,26,.45)}
+.sub{color:var(--mute);font-size:clamp(16px,1.6vw,18px);max-width:540px;margin:22px 0 28px}
+.verdict{position:relative;padding:20px 22px;border:1px solid rgba(61,201,138,.35);background:linear-gradient(120deg,rgba(61,201,138,.1),rgba(61,201,138,.015));clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));max-width:560px}
+.vtop{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.vlab{font-family:var(--mono);font-size:11.5px;letter-spacing:1.5px;color:var(--good)}
+.vbig{font-family:var(--head);font-size:clamp(22px,2.6vw,30px);color:var(--good);text-shadow:0 0 24px rgba(61,201,138,.5)}
+.gauge{display:flex;gap:4px;margin:4px 0 14px}
+.gauge i{flex:1;height:8px;background:rgba(255,255,255,.07)}
+.gauge i.on{background:var(--good);box-shadow:0 0 10px var(--good)}
+.verdict p{font-size:14.5px;color:#c8d2cd}
+.verdict b{color:var(--ink)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--mono);font-weight:700;font-size:13.5px;letter-spacing:1px;text-transform:uppercase;padding:15px 22px;min-height:48px;border:0;cursor:pointer;color:var(--ink);background:none;transition:transform .2s,box-shadow .2s;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+.btn-o{background:linear-gradient(135deg,var(--org2),var(--org));color:#120800;box-shadow:0 0 30px rgba(247,147,26,.35)}
+.btn-o:hover{box-shadow:0 0 44px rgba(247,147,26,.6)}
+.btn-g{background:rgba(94,242,255,.06);box-shadow:inset 0 0 0 1px rgba(94,242,255,.35)}
+.btn-g:hover{background:rgba(94,242,255,.12)}
+.orb{position:relative;aspect-ratio:1;width:100%;max-width:560px;justify-self:center}
+.orb canvas{position:absolute;inset:0;width:100%;height:100%}
+.hud{position:absolute;font-family:var(--mono);font-size:11px;color:var(--mute);letter-spacing:.8px;line-height:1.5;pointer-events:none}
+.hud b{display:block;color:var(--cy);font-weight:500;font-size:12.5px}
+.hud.p1{top:6%;left:0}.hud.p4{bottom:6%;right:0;text-align:right}.hud.p4 b{color:var(--org2)}
+.hud.p2{top:6%;right:0;text-align:right}.hud.p3{bottom:6%;left:0}.hud.p3 b{color:var(--good)}
+@media(max-width:880px){.hero{grid-template-columns:1fr;min-height:0;padding-top:24px}.orb{order:-1;max-width:420px}.hud{font-size:10px}.hud b{font-size:11px}}
+</style>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="kicker">THREAT BRIEFING · VERIFIED <span class="vdate">12/07/2026</span></div>
+    <h1>Can <span class="q" data-t="quantum">quantum</span> or AI break <span class="b">Bitcoin</span>?</h1>
+    <p class="sub">No hype and no FUD. Scan your own address, follow the race, and see who is building Bitcoin's defense.</p>
+    <div class="verdict">
+      <div class="vtop"><span class="vlab">CURRENT THREAT LEVEL</span><span class="vbig">NOT TODAY</span></div>
+      <div class="gauge"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p>No machine on Earth can do it. The biggest public quantum attack so far broke a <b>15-bit</b> key; Bitcoin uses <b>256-bit</b> keys. On 12/02/2026, US agencies called recent AI discoveries <b>not an immediate, widespread threat</b> to cryptography in use. The risk is in the future, and Bitcoin developers are already working on it.</p>
+    </div>
+    <div class="cta">
+      <a class="btn btn-o" href="#check">Scan my address</a>
+      <a class="btn btn-g" href="#help">Help defend Bitcoin</a>
+    </div>
+  </div>
+  <div class="orb">
+    <canvas id="sphere"></canvas>
+    <div class="hud p1"><b>256-BIT</b>secp256k1 keys</div>
+    <div class="hud p2"><b>15-BIT</b>largest key broken</div>
+    <div class="hud p3"><b>0</b>real Bitcoin keys broken</div>
+    <div class="hud p4"><b>01/31/2027</b>dev draft target</div>
+  </div>
+</section>
+
+<style>
+section.s{padding:70px 0 10px}
+.sh{margin-bottom:28px}
+.sh .idx{font-family:var(--mono);font-size:12.5px;color:var(--cy);letter-spacing:1px;margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.sh .idx::after{content:"";flex:1;max-width:220px;height:1px;background:linear-gradient(90deg,rgba(94,242,255,.5),transparent)}
+h2{font-family:var(--head);font-weight:400;font-size:clamp(22px,3.2vw,36px);line-height:1.15;text-transform:uppercase;letter-spacing:-.3px;text-wrap:balance}
+.lead{color:var(--mute);font-size:16.5px;max-width:700px;margin-top:12px}
+.lead b{color:var(--ink)}
+.pnl{position:relative;background:var(--panel);border:1px solid var(--edge);padding:24px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.pnl::before,.pnl::after{content:"";position:absolute;width:14px;height:14px;border-color:rgba(94,242,255,.55);border-style:solid;pointer-events:none}
+.pnl::before{top:-1px;left:-1px;border-width:1px 0 0 1px}
+.pnl::after{bottom:-1px;right:-1px;border-width:0 1px 1px 0}
+.pnl.o::before,.pnl.o::after{border-color:rgba(247,147,26,.7)}
+.pnl.v::before,.pnl.v::after{border-color:rgba(185,162,255,.7)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tag{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;padding:4px 9px;border:1px solid}
+.t-live{color:var(--good);border-color:rgba(61,201,138,.45);background:rgba(61,201,138,.08)}
+.t-draft{color:var(--warn);border-color:rgba(255,207,92,.4);background:rgba(255,207,92,.06)}
+.t-prog{color:var(--org2);border-color:rgba(247,147,26,.45);background:rgba(247,147,26,.08)}
+.t-q{color:var(--vi2);border-color:rgba(139,92,246,.5);background:rgba(139,92,246,.1)}
+.t-red{color:var(--bad);border-color:rgba(255,106,82,.45);background:rgba(255,106,82,.08)}
+.fine{font-size:13px;color:var(--dim);margin-top:14px}
+.num{font-family:var(--head);line-height:1}
+@media(max-width:820px){.g2,.g3{grid-template-columns:1fr}}
+
+/* race */
+.lane h3{font-family:var(--mono);font-size:12.5px;letter-spacing:2px;font-weight:700;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center}
+.lane.qx h3{color:var(--vi2)} .lane.bx h3{color:var(--org2)}
+.steps{list-style:none}
+.steps li{position:relative;padding:0 0 20px 34px;font-size:15px}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{content:"";position:absolute;left:5px;top:5px;width:12px;height:12px;transform:rotate(45deg);border:1.5px solid #3a4060;background:var(--void)}
+.steps li::after{content:"";position:absolute;left:10.5px;top:22px;bottom:2px;width:1px;background:#262b45}
+.steps li:last-child::after{display:none}
+.qx li.on::before{background:var(--vi);border-color:var(--vi2);box-shadow:0 0 14px var(--vi)}
+.qx li.on::after{background:linear-gradient(var(--vi),#262b45)}
+.bx li.on::before{background:var(--org);border-color:var(--org2);box-shadow:0 0 14px var(--org)}
+.bx li.on::after{background:linear-gradient(var(--org),#262b45)}
+.steps li.nx::before{border-color:var(--warn);animation:nx 1.4s infinite}
+@keyframes nx{50%{box-shadow:0 0 16px var(--warn);background:rgba(255,207,92,.4)}}
+.steps b{display:block;font-weight:700}
+.steps small{color:var(--mute);font-size:13.5px}
+.bitbar{display:grid;grid-template-columns:repeat(64,1fr);gap:2px;margin:12px 0 8px}
+.bitbar i{height:16px;background:rgba(139,92,246,.12)}
+.bitbar i.on{background:var(--vi2);box-shadow:0 0 6px var(--vi)}
+.lbl{font-family:var(--mono);font-size:11.5px;letter-spacing:1.3px;color:var(--mute)}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+.cd div{text-align:center;padding:12px 4px;background:rgba(247,147,26,.06);border:1px solid rgba(247,147,26,.25)}
+.cd .num{font-size:clamp(20px,3.2vw,28px);color:var(--org);text-shadow:0 0 18px rgba(247,147,26,.5)}
+.cd small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--mute);margin-top:6px}
+</style>
+
+<!-- 01 RACE -->
+<section class="s rv" id="race">
+  <div class="sh"><div class="idx">01 / THE RACE</div><h2>Quantum is advancing. Bitcoin is moving faster.</h2></div>
+  <div class="g2">
+    <div class="pnl v lane qx">
+      <h3><span>QUANTUM ATTACK</span><span>◆ 2 / 4</span></h3>
+      <ul class="steps">
+        <li class="on"><b>Estimates keep shrinking</b><small>13 million qubits (2022) → about 19K–500K in 2026 papers, depending on the hardware</small></li>
+        <li class="on"><b>Toy key broken: 15-bit</b><small>Largest public attack on elliptic curve crypto · 04/24/2026</small></li>
+        <li><b>Error-corrected machine at scale</b><small>Doesn't exist yet</small></li>
+        <li><b>Break a real 256-bit Bitcoin key</b><small>Has never happened</small></li>
+      </ul>
+      <div style="margin-top:22px"><div class="lbl">KEY BITS BROKEN PUBLICLY · 15 OF 256</div>
+      <div class="bitbar" id="bitbar"></div>
+      <small style="font-size:13px;color:var(--mute)">Each square = 4 bits. A 15-bit key has about 33,000 possible values; a 256-bit key has about 10<sup>77</sup>.</small></div>
+    </div>
+    <div class="pnl o lane bx">
+      <h3><span>BITCOIN DEFENSE</span><span>◆ 4 / 6</span></h3>
+      <ul class="steps">
+        <li class="on"><b>BIP-360 (P2MR) merged as a draft</b><small>A quantum-hardening output type, now in the official BIP repository</small></li>
+        <li class="on"><b>SHRINCS signature draft published</b><small>Post-quantum signatures built on SHA-256 · 08/26/2026</small></li>
+        <li class="on"><b>SHRINCS security analysis released</b><small>131 pages, open for review · 11/2026</small></li>
+        <li class="on"><b>9 leading Bitcoin developers: “top priority”</b><small>Joint statement · 12/03/2026</small></li>
+        <li class="nx"><b>Concrete proposals due</b><small>Signature scheme + Script integration + new output type, by end of 01/2027</small></li>
+        <li><b>Public review → users adopt</b><small>No activation date set. Users decide, like every upgrade.</small></li>
+      </ul>
+      <div class="cd">
+        <div><span class="num" id="cd-d">--</span><small>DAYS</small></div>
+        <div><span class="num" id="cd-h">--</span><small>HRS</small></div>
+        <div><span class="num" id="cd-m">--</span><small>MIN</small></div>
+        <div><span class="num" id="cd-s">--</span><small>SEC</small></div>
+      </div>
+      <p class="fine">Counting down to the developers' self-set target (01/31/2027) for draft proposals. A target for drafts, not an activation date.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+/* scanner */
+.term{border:1px solid rgba(94,242,255,.3);background:linear-gradient(180deg,rgba(8,14,28,.85),rgba(5,8,18,.85));box-shadow:0 0 80px rgba(94,242,255,.07),inset 0 0 60px rgba(94,242,255,.03);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.tbar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid rgba(94,242,255,.15);font-family:var(--mono);font-size:12px;color:var(--mute)}
+.tbar i{width:10px;height:10px;border-radius:50%;background:#2a3050}
+.tbar i:nth-child(1){background:#ff6a52}.tbar i:nth-child(2){background:#ffcf5c}.tbar i:nth-child(3){background:#3dc98a}
+.tbar span{margin-left:8px}
+.tbody{padding:24px}
+.prompt{display:flex;align-items:center;gap:0;border:1px solid rgba(94,242,255,.3);background:rgba(0,0,0,.45);transition:border-color .2s,box-shadow .2s}
+.prompt:focus-within{border-color:var(--cy);box-shadow:0 0 0 3px rgba(94,242,255,.15),0 0 30px rgba(94,242,255,.15)}
+.prompt label{font-family:var(--mono);color:var(--cy);padding:0 4px 0 16px;font-size:16px}
+.prompt input{flex:1;font-family:var(--mono);font-size:16px;padding:16px 12px;border:0;background:none;color:var(--ink);outline:none}
+.prompt input::placeholder{color:#4a5275}
+.prow{display:flex;gap:12px;flex-wrap:wrap}
+.prow .prompt{flex:1 1 300px}
+.safe{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;color:#b9c0d8;margin-top:14px}
+.safe b{color:var(--bad)}
+.safe svg{flex:none;margin-top:2px}
+#result{margin-top:20px}
+.scan{display:flex;align-items:center;gap:16px;font-family:var(--mono);font-size:13.5px;color:var(--cy);padding:18px;border:1px dashed rgba(94,242,255,.3)}
+.radar{width:42px;height:42px;border-radius:50%;border:1px solid rgba(94,242,255,.5);position:relative;overflow:hidden;flex:none}
+.radar::after{content:"";position:absolute;inset:0;background:conic-gradient(from 0deg,rgba(94,242,255,.7),transparent 35%);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.res{position:relative;padding:22px;border:1px solid;animation:rise .45s ease}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.res.green{border-color:rgba(61,201,138,.5);background:rgba(61,201,138,.06);--c:var(--good)}
+.res.red{border-color:rgba(255,106,82,.55);background:rgba(255,106,82,.06);--c:var(--bad)}
+.res.amber{border-color:rgba(255,207,92,.5);background:rgba(255,207,92,.05);--c:var(--warn)}
+.res.gray{border-color:rgba(140,150,190,.3);background:rgba(255,255,255,.02);--c:var(--mute)}
+.res .st{font-family:var(--mono);font-size:11.5px;letter-spacing:1.6px;color:var(--c);display:flex;align-items:center;gap:8px}
+.res .st::before{content:"";width:9px;height:9px;background:var(--c);box-shadow:0 0 12px var(--c)}
+.res h3{font-family:var(--head);font-weight:400;font-size:clamp(17px,2.2vw,22px);text-transform:uppercase;margin:10px 0 4px;color:var(--c)}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.kv div{background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.06);padding:10px 12px}
+.kv small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--mute);letter-spacing:1.2px}
+.kv span{font-family:var(--mono);font-weight:700;font-size:14.5px;overflow-wrap:anywhere}
+.res p{font-size:15px;color:#cdd3e6}
+.todo{margin-top:14px;padding:13px 15px;background:rgba(0,0,0,.4);border-left:2px solid var(--org);font-size:15px}
+.todo b{font-family:var(--mono);font-size:11.5px;letter-spacing:1.4px;color:var(--org2);display:block;margin-bottom:2px}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.keys div{font-size:13.5px;color:#b9c0d8;padding:14px;border:1px solid rgba(255,255,255,.07);background:rgba(0,0,0,.25)}
+.keys code{font-family:var(--mono);color:var(--cy);font-weight:700;font-size:13px;display:block;margin-bottom:6px}
+@media(max-width:820px){.keys{grid-template-columns:1fr}.kv{grid-template-columns:1fr 1fr}}
+</style>
+
+<!-- 02 SCANNER -->
+<section class="s rv" id="check">
+  <div class="sh"><div class="idx">02 / EXPOSURE SCANNER</div><h2>Is your Bitcoin quantum-exposed?</h2>
+  <p class="lead">A future quantum computer would go after coins whose <b>public key</b> is already visible on the blockchain. Paste an address to find out if yours is one of them.</p></div>
+  <div class="term">
+    <div class="tbar"><i></i><i></i><i></i><span>qday-watch ~ scan --address</span></div>
+    <div class="tbody">
+      <div class="prow">
+        <div class="prompt"><label for="addr">&gt;</label><input id="addr" placeholder="bc1q… / bc1p… / 1… / 3…" autocomplete="off" spellcheck="false" autocapitalize="off"></div>
+        <button class="btn btn-o" id="go">Run scan</button>
+      </div>
+      <div class="safe"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="8" fill="none" stroke="#d9654f" stroke-width="1.5"/><path d="M5 7V5a3 3 0 016 0v2" fill="none" stroke="#d9654f" stroke-width="1.5"/></svg><span><b>Address only.</b> Never paste a seed phrase or private key, here or anywhere. The scan runs in your browser using the public mempool.space API. For full privacy, check addresses on your own node.</span></div>
+      <div id="result"></div>
+      <div class="keys">
+        <div><code>1… · 3… · bc1q…</code>The key stays hidden behind a hash <b style="color:var(--ink)">until you spend</b> from the address.</div>
+        <div><code>bc1p… · Taproot</code>A form of the public key sits on-chain from day one.</div>
+        <div><code>REUSED ADDRESS</code>Once you've spent from it, the key is public. Coins left there or sent there later are exposed.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.feed{padding:0}
+.fhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 22px;border-bottom:1px solid var(--edge);font-family:var(--mono);font-size:12px;color:var(--mute)}
+.fhead b{color:var(--good)}
+.fl-list{list-style:none}
+.fl-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.fl-list li:last-child{border-bottom:0}
+.fl-list a{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:15px 22px;color:var(--ink);transition:background .2s}
+.fl-list a:hover{background:rgba(94,242,255,.05)}
+.fl-list time{font-family:var(--mono);font-size:12px;color:var(--cy)}
+.fl-list .t{font-size:15px;font-weight:600;line-height:1.45}
+.fl-list .src{font-family:var(--mono);font-size:11px;color:var(--mute);white-space:nowrap}
+.fl-list .dev{color:var(--org2)}
+.fl-list .empty{padding:22px;color:var(--mute);font-size:14.5px}
+.fwarn{padding:14px 22px;border-top:1px solid var(--edge);font-size:13px;color:var(--dim)}
+.fwarn b{color:var(--warn)}
+@media(max-width:700px){.fl-list a{grid-template-columns:1fr;gap:4px}.fl-list .src{white-space:normal}}
+</style>
+
+<!-- 03 LIVE FEED -->
+<section class="s rv" id="feed">
+  <div class="sh"><div class="idx">03 / LIVE WIRE</div><h2>Latest Bitcoin quantum headlines</h2>
+  <p class="lead">Refreshes on its own. Refreshed every 30 minutes from Google News, Delving Bitcoin (where developers post) and Bitcoin Optech. Bitcoin only.</p></div>
+  <div class="pnl feed">
+    <div class="fhead"><span><span class="dot"></span><b>LIVE</b> · auto-updating</span><span id="fupd">fetching…</span></div>
+    <ul class="fl-list" id="flist"><li class="empty">Loading headlines…</li></ul>
+    <div class="fwarn"><b>Unverified headlines.</b> This feed is automatic and not fact-checked; outlets sometimes exaggerate. The verified sections on this page (defense tracker, numbers, timeline) are checked against primary sources. <span style="color:var(--org2)">Orange</span> = developer forums.</div>
+  </div>
+</section>
+
+<style>
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.act{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}
+.act .k{font-family:var(--head);font-size:26px;color:transparent;-webkit-text-stroke:1px var(--org);line-height:1;min-width:40px}
+.act h4{font-weight:700;font-size:16.5px;margin-bottom:4px}
+.act p{font-size:14.5px;color:#b9c0d8}
+.act code{font-family:var(--mono);color:var(--cy)}
+.act.warn{border-color:rgba(255,106,82,.4);background:rgba(255,106,82,.05)}
+.act.warn .k{-webkit-text-stroke-color:var(--bad)}
+.act.warn h4{color:var(--bad)}
+@media(max-width:820px){.acts{grid-template-columns:1fr}}
+</style>
+
+<!-- 03 ACTIONS -->
+<section class="s rv" id="do">
+  <div class="sh"><div class="idx">04 / PROTOCOL</div><h2>What to do now</h2><p class="lead">You don't need to panic, and you don't need any new product. Just good habits.</p></div>
+  <div class="acts">
+    <div class="pnl act"><span class="k">01</span><div><h4>Never reuse an address</h4><p>Get a fresh receive address every time. Most good wallets do this for you automatically.</p></div></div>
+    <div class="pnl act"><span class="k">02</span><div><h4>Move coins off addresses you've spent from</h4><p>If the scanner shows a key as exposed and coins are still there, send them to a brand-new address from your own wallet.</p></div></div>
+    <div class="pnl act"><span class="k">03</span><div><h4>For long-term storage, keep the key hidden</h4><p>An unspent <code>bc1q</code> address keeps the key behind a hash. Taproot (<code>bc1p</code>) shows a form of it on-chain. Taproot is fine for everyday use; this only matters for long-term quantum risk.</p></div></div>
+    <div class="pnl act"><span class="k">04</span><div><h4>Keep your xpub private</h4><p>Your extended public key (xpub) lets anyone who has it see all your public keys. Only share it with software you trust.</p></div></div>
+    <div class="pnl act"><span class="k">05</span><div><h4>Upgrade when the real upgrade ships</h4><p>Once post-quantum addresses go live on Bitcoin, you'll move your coins to them. That's still in the proposal stage, and this page will track it.</p></div></div>
+    <div class="pnl act warn"><span class="k">!!</span><div><h4>Scam alert: “quantum-proof your wallet”</h4><p>Nobody legitimate will ever ask for your seed phrase, or ask you to send coins to them, to “protect” you from quantum. There is no official Bitcoin quantum upgrade yet, so treat any such offer as a scam.</p></div></div>
+  </div>
+</section>
+
+<style>
+.bars{display:grid;gap:18px}
+.bar{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;align-items:center}
+.bar b{display:block;font-weight:700;font-size:14.5px}
+.bar small{font-family:var(--mono);font-size:11.5px;color:var(--mute)}
+.trk{position:relative;height:34px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 12.5%);border:1px solid rgba(255,255,255,.07)}
+.fl{position:absolute;left:0;top:0;bottom:0;width:0;transition:width 1.6s cubic-bezier(.16,1,.3,1);background:linear-gradient(90deg,rgba(139,92,246,.15),var(--vi) 70%,var(--vi2));box-shadow:0 0 22px rgba(139,92,246,.45)}
+.fl::after{content:"";position:absolute;right:0;top:-3px;bottom:-3px;width:2px;background:#fff;box-shadow:0 0 12px #fff}
+.fl.real{background:linear-gradient(90deg,rgba(61,201,138,.15),var(--good));box-shadow:0 0 22px rgba(61,201,138,.45)}
+.vl{position:absolute;top:50%;transform:translateY(-50%);font-family:var(--mono);font-weight:700;font-size:13px;white-space:nowrap;padding-left:10px;transition:left 1.6s cubic-bezier(.16,1,.3,1)}
+.ax{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;margin-top:8px}
+.ax div:last-child{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:var(--dim)}
+.gap{margin-top:24px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;padding:18px 20px;border:1px solid rgba(139,92,246,.35);background:linear-gradient(90deg,rgba(139,92,246,.12),transparent)}
+.gap .num{font-size:clamp(28px,4vw,42px);color:var(--vi2);text-shadow:0 0 26px rgba(139,92,246,.7)}
+.gap p{font-size:15px;color:#cfc8ef}
+@media(max-width:700px){.bar,.ax{grid-template-columns:1fr;gap:6px}.ax div:first-child{display:none}.gap{grid-template-columns:1fr}}
+</style>
+
+<!-- 04 QUBITS -->
+<section class="s rv" id="qubits">
+  <div class="sh"><div class="idx">05 / THE QUBIT GAP</div><h2>How big would the machine need to be?</h2>
+  <p class="lead">Researchers' estimates of the physical qubits needed to break one Bitcoin key, next to a real chip. The scale is logarithmic: each gridline is 10× bigger.</p></div>
+  <div class="pnl v">
+    <div class="bars" id="bars"></div>
+    <div class="ax"><div></div><div><span>1</span><span>100</span><span>10K</span><span>1M</span><span>100M</span></div></div>
+    <div class="gap"><span class="num">~4,760×</span><p>Google's own estimate (fewer than 500,000 qubits) is up to about 4,760 times bigger than its 105-qubit Willow chip. The smaller estimates rely on slower hardware (trapped ions, neutral atoms) and would take days to weeks per key, not minutes.</p></div>
+    <p class="fine">Estimates use different hardware and assumptions, so they aren't apples to apples. The Caltech/Oratomic paper was written by Oratomic shareholders. Run time per estimate: Webber ≈ 1 day · Google ≈ minutes · Oratomic ≈ 10 days · IonQ ≈ 25.7 days per attempt.</p>
+  </div>
+</section>
+
+<style>
+.ring{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.ring svg{width:190px;height:190px}
+.ring .num{font-size:clamp(30px,4vw,44px);color:var(--bad);text-shadow:0 0 26px rgba(255,106,82,.55)}
+.ring p{font-size:15px;color:#c3c9de;margin-top:10px}
+.ring p b{color:var(--ink)}
+@media(max-width:560px){.ring{grid-template-columns:1fr;justify-items:center;text-align:center}}
+</style>
+
+<!-- 05 EXPOSED -->
+<section class="s rv" id="exposed">
+  <div class="sh"><div class="idx">06 / EXPOSED SUPPLY</div><h2>About 1 in 3 bitcoin has a visible key</h2>
+  <p class="lead">These coins have public keys already on-chain: very early coins (including Satoshi-era ones), reused addresses and Taproot outputs.</p></div>
+  <div class="g2">
+    <div class="pnl ring">
+      <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="none" stroke="rgba(236,228,212,.08)" stroke-width="10"/><circle id="arc" cx="100" cy="100" r="80" fill="none" stroke="#d9654f" stroke-width="10" stroke-dasharray="0 503" transform="rotate(-90 100 100)" style="transition:stroke-dasharray 1.8s cubic-bezier(.16,1,.3,1)"/><text x="100" y="98" text-anchor="middle" fill="#eef2ff" font-family="Instrument Serif, Georgia, serif" font-size="34">32.9%</text><text x="100" y="122" text-anchor="middle" fill="#8b93b5" font-family="JetBrains Mono" font-size="10">OF 21M CAP</text></svg>
+      <div><span class="tag t-red">PROJECT ELEVEN · 04/24/2026</span><div class="num" style="margin-top:14px">~6.9M BTC</div><p>sitting in wallets whose public keys are visible on-chain.</p></div>
+    </div>
+    <div class="pnl ring" style="grid-template-columns:1fr">
+      <div><span class="tag t-draft">BIP-361 DRAFT · AS OF 03/01/2026</span><div class="num" style="margin-top:14px">&gt;34%</div><p>of all bitcoin has exposed a public key, by the BIP-361 authors' count. Two independent counts land in the same place.</p>
+      <p><b>The good news:</b> every coin that moves to a fresh address, or later to a post-quantum one, drops out of this group. The number can shrink.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.def h4{font-family:var(--head);font-weight:400;font-size:15px;text-transform:uppercase;margin:14px 0 8px;line-height:1.35}
+.def p{font-size:14.5px;color:#b9c0d8}
+.def code{font-family:var(--mono);color:var(--cy)}
+.def .who{font-family:var(--mono);font-size:11.5px;color:var(--dim);margin-top:14px;padding-top:12px;border-top:1px dashed rgba(255,255,255,.08)}
+</style>
+
+<!-- 06 DEFENSE -->
+<section class="s rv" id="defense">
+  <div class="sh"><div class="idx">07 / DEFENSE TRACKER</div><h2>Every serious proposal, in plain English</h2>
+  <p class="lead">None of these has been activated yet. On Bitcoin, users decide what activates.</p></div>
+  <div class="g2" id="def"></div>
+</section>
+
+<style>
+.myth{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);padding:0;overflow:hidden}
+.myth>div{padding:22px 24px}
+.myth .m{background:linear-gradient(90deg,rgba(255,106,82,.09),transparent);border-right:1px solid var(--edge)}
+.myth small{display:block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:2px;margin-bottom:8px}
+.myth .m small{color:var(--bad)}.myth .f small{color:var(--good)}
+.myth .m p{font-size:17px;font-weight:700;text-decoration:line-through;text-decoration-color:rgba(255,106,82,.6);text-decoration-thickness:2px}
+.myth .f p{font-size:15px;color:#c8cee2}
+@media(max-width:760px){.myth{grid-template-columns:1fr}.myth .m{border-right:0;border-bottom:1px solid var(--edge)}}
+</style>
+
+<!-- 07 MYTHS -->
+<section class="s rv" id="ai">
+  <div class="sh"><div class="idx">08 / SIGNAL VS. NOISE</div><h2>AI &amp; quantum: FUD vs. facts</h2>
+  <p class="lead">The claims going around right now, checked against the sources.</p></div>
+  <div style="display:grid;gap:14px">
+    <div class="pnl myth"><div class="m"><small>CLAIM</small><p>“AI just broke Bitcoin's cryptography.”</p></div><div class="f"><small>VERIFIED</small><p>On 12/02/2026, the NSA, CISA and the White House cyber office said AI labs had disclosed discoveries affecting <i>some</i> cryptography, and called it not an immediate, widespread threat. The AI research released that week (Anthropic's papers) concerned lattice-based cryptography, which Bitcoin doesn't use. A cryptographer said it doesn't affect Bitcoin as deployed today.</p></div></div>
+    <div class="pnl myth"><div class="m"><small>CLAIM</small><p>“Quantum will break mining and SHA-256.”</p></div><div class="f"><small>VERIFIED</small><p>The weak spot is signatures (elliptic curves), not hashing. SHA-256 and proof-of-work are considered quantum-resistant, which is why the leading fix builds new signatures on SHA-256.</p></div></div>
+    <div class="pnl myth"><div class="m"><small>CLAIM</small><p>“Bitcoin devs are asleep at the wheel.”</p></div><div class="f"><small>VERIFIED</small><p>Several draft proposals already exist. Nine leading developers made this their top priority, Brink, Galaxy and a nine-firm consortium are funding the work, and quantum-safe transactions have already happened on mainnet.</p></div></div>
+    <div class="pnl myth"><div class="m"><small>CLAIM</small><p>“Bitcoin can't upgrade.”</p></div><div class="f"><small>VERIFIED</small><p>Bitcoin has added new address types through soft forks before: SegWit in 2017 and Taproot in 2021. A post-quantum output type would follow the same path.</p></div></div>
+  </div>
+</section>
+
+<style>
+.bld .ic{width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(94,242,255,.35);color:var(--cy);font-family:var(--mono);font-size:12px;font-weight:700;margin-bottom:14px;background:rgba(94,242,255,.05)}
+.bld h4{font-weight:700;font-size:16px;margin-bottom:6px}
+.bld p{font-size:14px;color:#aeb5cf}
+</style>
+
+<!-- 08 BUILDERS -->
+<section class="s rv" id="builders">
+  <div class="sh"><div class="idx">09 / NODES OF DEFENSE</div><h2>Who's building what</h2></div>
+  <div class="g3">
+    <div class="pnl bld"><div class="ic">DEVS</div><h4>Leading Bitcoin developers</h4><p>The nine signers of the 12/03/2026 pledge, drafting the signature scheme, Script integration and new output type.</p></div>
+    <div class="pnl bld"><div class="ic">BSR</div><h4>Blockstream Research</h4><p>Jonas Nick and Mikhail Kudinov designed SHRINCS, a hash-based scheme built for Bitcoin's block-space limits; a 131-page security analysis followed in 11/2026.</p></div>
+    <div class="pnl bld"><div class="ic">CDN</div><h4>conduition</h4><p>Cryptographic engineer who received Brink's first post-quantum grant; works on SHRINCS and maps how the proposals fit together.</p></div>
+    <div class="pnl bld"><div class="ic">360</div><h4>BIP-360 team</h4><p>Hunter Beast, Ethan Heilman and Isabel Foxen Duke wrote P2MR (BIP-360), a quantum-hardening output type now in the BIP repo.</p></div>
+    <div class="pnl bld"><div class="ic">361</div><h4>Jameson Lopp &amp; co.</h4><p>BIP-361: a timeline to move the network off legacy signatures.</p></div>
+    <div class="pnl bld"><div class="ic">P11</div><h4>Project Eleven</h4><p>Ran the 1 BTC Q-Day Prize to measure real quantum progress, and tracks how much BTC is exposed.</p></div>
+    <div class="pnl bld"><div class="ic">PQB</div><h4>StarkWare &amp; Fireblocks</h4><p>Quantum-safe transactions that work today with no fork: QSB, then the ~$3 PQB format.</p></div>
+    <div class="pnl bld"><div class="ic">GLX</div><h4>Galaxy</h4><p>Bitcoin Quantum Readiness Initiative: up to $5M in milestone-based grants plus an expert advisory council.</p></div>
+    <div class="pnl bld"><div class="ic">BSC</div><h4>Bitcoin Security Consortium</h4><p>Nine firms, including BlackRock, Coinbase, Fidelity Digital Assets and Blockstream, pledged $15M over three years, with post-quantum work first.</p></div>
+  </div>
+</section>
+
+<style>
+.help{display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.help h4{font-family:var(--head);font-weight:400;font-size:17px;text-transform:uppercase;margin:12px 0 8px}
+.help p{font-size:14.5px;color:#b9c0d8}
+.help .btn{width:100%}
+</style>
+
+<!-- 09 HELP -->
+<section class="s rv" id="help">
+  <div class="sh"><div class="idx">10 / JOIN THE DEFENSE</div><h2>Help defend Bitcoin</h2>
+  <p class="lead">Bitcoin has no company behind it. Its defense is funded and built by people like you.</p></div>
+  <div class="g3">
+    <div class="pnl o help"><div><span class="tag t-live">DONATE · 501(C)(3)</span><h4>Brink</h4><p>Funds independent Bitcoin Core developers, including its first post-quantum grantee. Donations are US tax-deductible.</p></div><a class="btn btn-o" href="https://brink.dev/donate" target="_blank" rel="noopener">Donate to Brink</a></div>
+    <div class="pnl o help"><div><span class="tag t-live">DONATE</span><h4>OpenSats</h4><p>Funds free, open-source Bitcoin projects, including cryptography verification work and a new red-team grant track.</p></div><a class="btn btn-o" href="https://opensats.org/donate" target="_blank" rel="noopener">Donate to OpenSats</a></div>
+    <div class="pnl v help"><div><span class="tag t-q">BUILDERS</span><h4>Get funded to build</h4><p>Galaxy's up-to-$5M program funds post-quantum signatures, wallet migration tools and audits.</p></div><a class="btn btn-g" href="https://www.galaxy.com/newsroom/galaxy-launches-bitcoin-quantum-readiness-initiative" target="_blank" rel="noopener">Galaxy initiative</a></div>
+    <div class="pnl help"><div><span class="tag t-prog">DEVELOPERS</span><h4>Review the drafts</h4><p>Review is the bottleneck. Read and test the SHRINCS spec, BIP-360 and the Delving Bitcoin discussion.</p></div><a class="btn btn-g" href="https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166" target="_blank" rel="noopener">Join the discussion</a></div>
+    <div class="pnl help"><div><span class="tag t-prog">EVERYONE</span><h4>Run a node</h4><p>Upgrades only stick if users run software that enforces them. Running your own node gives you a real voice in the upgrade, and lets you check addresses privately.</p></div><a class="btn btn-g" href="https://bitcoincore.org/en/download/" target="_blank" rel="noopener">Bitcoin Core</a></div>
+    <div class="pnl o help"><div><span class="tag t-live">EVERYONE</span><h4>Kill the FUD</h4><p>Share this page with anyone panicking about quantum. Facts beat fear.</p></div><button class="btn btn-o" id="share">Share on X</button></div>
+  </div>
+</section>
+
+<style>
+.tl{position:relative;padding-left:30px;display:grid;gap:22px}
+.tl::before{content:"";position:absolute;left:6px;top:4px;bottom:4px;width:1px;background:linear-gradient(var(--org),var(--vi),var(--cy))}
+.tl div{position:relative}
+.tl div::before{content:"";position:absolute;left:-29px;top:6px;width:11px;height:11px;transform:rotate(45deg);background:var(--void);border:1.5px solid var(--org);box-shadow:0 0 10px rgba(247,147,26,.6)}
+.tl div.qq::before{border-color:var(--vi2);box-shadow:0 0 10px rgba(139,92,246,.7)}
+.tl time{font-family:var(--mono);font-size:12.5px;color:var(--org2);font-weight:700;letter-spacing:.5px}
+.tl .qq time{color:var(--vi2)}
+.tl p{font-size:15px;color:#c8cee2}
+</style>
+
+<!-- 10 TIMELINE -->
+<section class="s rv" id="timeline">
+  <div class="sh"><div class="idx">11 / EVENT LOG</div><h2>Timeline</h2>
+  <p class="lead">Newest first. <span style="color:var(--ink)">Cream</span> = quantum progress · <span style="color:var(--org)">Orange</span> = Bitcoin defense.</p></div>
+  <div class="pnl tl" id="tl"></div>
+</section>
+
+</main>
+
+<style>
+footer{position:relative;z-index:1;margin-top:80px;padding:40px 0 56px;border-top:1px solid var(--edge);color:var(--mute);font-size:14px}
+footer .row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+footer a{color:var(--ink);font-weight:600}
+.tip{font-family:var(--mono);font-size:13px;color:var(--org2);background:rgba(247,147,26,.06);border:1px dashed rgba(247,147,26,.5);padding:10px 14px;cursor:pointer;min-height:44px}
+.srcs{margin-top:22px;font-size:12.5px;line-height:2;color:var(--dim)}
+.srcs a{color:#7f87ab;font-weight:400}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+</style>
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div>Built by <a href="https://x.com/aastack" target="_blank" rel="noopener">@aastack</a> · Part of the <a href="https://plebcc.com">Pleb Command Center</a> · Free, no tracking</div>
+      <button class="tip" id="tip">⚡ onlysat@strike.me</button>
+    </div>
+    <p style="margin-top:16px">Education only, not financial or security advice. Last verified <span class="vdate">12/07/2026</span>. Proposals and estimates change, so always check the sources.</p>
+    <div class="srcs">SOURCES ·
+      <a href="https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166" target="_blank" rel="noopener">Joint statement</a> ·
+      <a href="https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki" target="_blank" rel="noopener">BIP-360</a> ·
+      <a href="https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki" target="_blank" rel="noopener">BIP-361</a> ·
+      <a href="https://github.com/SHRINCS/shrincs-bip/blob/main/SHRINCS.md" target="_blank" rel="noopener">SHRINCS</a> ·
+      <a href="https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/" target="_blank" rel="noopener">Google Quantum AI</a> ·
+      <a href="https://www.coindesk.com/markets/2026/03/31/quantum-computers-could-break-crypto-wallet-encryption-with-just-10-000-qubits-researchers-say" target="_blank" rel="noopener">Caltech/Oratomic</a> ·
+      <a href="https://www.eweek.com/news/ionq-quantum-computer-break-bitcoin/" target="_blank" rel="noopener">IonQ</a> ·
+      <a href="https://www.sussex.ac.uk/broadcast/read/57183" target="_blank" rel="noopener">Webber 2022</a> ·
+      <a href="https://www.prnewswire.com/apac/news-releases/project-eleven-awards-1-btc-q-day-prize-for-largest-quantum-attack-on-elliptic-curve-cryptography-to-date-302752630.html" target="_blank" rel="noopener">Project Eleven</a> ·
+      <a href="https://bitcoinmagazine.com/news/white-house-nsa-ai-cryptography-not-threat" target="_blank" rel="noopener">US agencies on AI</a> ·
+      <a href="https://bitcoinmagazine.com/news/fireblocks-post-quantum" target="_blank" rel="noopener">Fireblocks</a> ·
+      <a href="https://blockstream.com/quantum/" target="_blank" rel="noopener">Blockstream</a> ·
+      <a href="https://brink.dev/blog/2026/06/01/conduition/" target="_blank" rel="noopener">Brink</a> ·
+      <a href="https://www.galaxy.com/newsroom/galaxy-launches-bitcoin-quantum-readiness-initiative" target="_blank" rel="noopener">Galaxy</a> ·
+      <a href="https://bitcoinmagazine.com/news/btq-deploys-first-bip-360-quantum" target="_blank" rel="noopener">BTQ</a> ·
+      Address data: <a href="https://mempool.space" target="_blank" rel="noopener">mempool.space</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+/* ===== Editorial override: warm black, cream serif, single orange accent ===== */
+*{text-shadow:none!important;box-shadow:none!important}
+body{background:var(--void);color:var(--ink)}
+.aur,.bg::after{display:none}
+.bg::before{background-image:none;background:radial-gradient(ellipse 70% 50% at 70% 0%,rgba(247,147,26,.05),transparent 70%)}
+a{color:var(--org)}
+.top{background:rgba(11,10,9,.9);border-bottom:1px solid var(--edge)}
+.brand{font-family:var(--cond);font-weight:600;font-size:17px;letter-spacing:.18em}
+.brand em{color:var(--org)}
+.mark{clip-path:none;border-radius:50%;width:28px;height:28px;font-family:var(--head);font-size:17px;background:var(--org)}
+.live{font-family:var(--cond);font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+.live b{font-family:var(--mono);font-size:13px;letter-spacing:0}
+.dot{background:var(--good);width:6px;height:6px}
+/* ticker */
+.tick{background:rgba(11,10,9,.94);font-family:var(--cond);font-size:15px;letter-spacing:.02em}
+.tl0{background:var(--org);font-size:13px;letter-spacing:.18em;font-weight:700}
+.ttr a{color:var(--ink)}.ttr a:hover{color:var(--org)}
+.ttr em{color:var(--org);text-transform:uppercase;letter-spacing:.12em;font-size:13px}
+/* type */
+h1{font-family:var(--head);font-size:clamp(44px,6.6vw,92px);line-height:.98;letter-spacing:-.02em;text-transform:none;font-weight:400}
+h1 .q{background:none;color:var(--ink);font-style:italic}
+h1 .q::before,h1 .q::after{display:none}
+h1 .b{color:var(--org)}
+h2{font-family:var(--head);font-size:clamp(32px,4.4vw,54px);line-height:1.04;text-transform:none;letter-spacing:-.015em}
+.kicker,.sh .idx,.lbl,.vlab,.hud,.tag,.lane h3,.cd small,.kv small,.res .st,.todo b,.myth small,.fhead,.tbar,.keys code,.srcs{font-family:var(--cond)!important;text-transform:uppercase;letter-spacing:.16em}
+.kicker{color:var(--org);font-size:14px;font-weight:600}
+.kicker::before{background:var(--org)}
+.sh .idx{color:var(--org);font-size:14px;font-weight:600}
+.sh .idx::after{background:var(--edge)}
+.lead,.sub{color:var(--mute)}
+.num{font-family:var(--head);font-weight:400}
+/* panels: flat, hairline */
+.pnl,.term{background:var(--panel);border:1px solid var(--edge);backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:2px}
+.pnl::before,.pnl::after{display:none}
+.tag{background:none!important;border:0!important;padding:0;font-size:13px;font-weight:600;color:var(--mute)}
+.tag::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:8px;vertical-align:2px}
+.t-live{color:var(--good)}.t-draft{color:var(--warn)}.t-prog{color:var(--org)}.t-q{color:var(--vi2)}.t-red{color:var(--bad)}
+.fine{color:var(--dim)}
+/* buttons */
+.btn{clip-path:none;border-radius:2px;font-family:var(--cond);font-size:16px;letter-spacing:.14em;font-weight:600}
+.btn-o{background:var(--org);color:#0b0a09}
+.btn-o:hover{background:#ffa53a}
+.btn-g{background:transparent;color:var(--ink);border:1px solid rgba(236,228,212,.3)}
+.btn-g:hover{background:rgba(236,228,212,.06)}
+.btn:focus-visible{outline:2px solid var(--org)}
+/* hero */
+.verdict{clip-path:none;background:var(--panel);border:1px solid var(--edge);border-left:2px solid var(--good)}
+.vlab{color:var(--mute);font-size:14px}
+.vbig{font-family:var(--head);font-size:clamp(30px,3.4vw,40px);color:var(--ink)}
+.gauge i{height:4px;background:rgba(236,228,212,.1)}
+.gauge i.on{background:var(--good)}
+.verdict p{color:#c9c2b4}
+.hud{font-size:13px;color:var(--dim)}
+.hud b{font-family:var(--head);font-size:26px;letter-spacing:0;text-transform:none;color:var(--ink)}
+.hud.p3 b{color:var(--ink)}.hud.p4 b{color:var(--org)}
+/* race */
+.lane.qx h3{color:var(--mute)}.lane.bx h3{color:var(--org)}
+.lane h3{font-size:14px}
+.steps li::before{transform:none;border-radius:50%;width:11px;height:11px;border:1px solid #4a453e;background:var(--panel)}
+.steps li::after{background:var(--edge)}
+.qx li.on::before{background:var(--ink);border-color:var(--ink)}
+.qx li.on::after,.bx li.on::after{background:var(--edge)}
+.bx li.on::before{background:var(--org);border-color:var(--org)}
+.steps li.nx::before{border-color:var(--org);animation:none;background:transparent;border-width:2px}
+.steps small{color:var(--mute)}
+.bitbar i{background:rgba(236,228,212,.07);height:14px}
+.bitbar i.on{background:var(--ink)}
+.cd div{background:transparent;border:1px solid var(--edge)}
+.cd .num{font-size:clamp(30px,4vw,42px);color:var(--org)}
+/* scanner */
+.term{border-color:var(--edge)}
+.tbar{color:var(--mute);font-size:13px;border-bottom:1px solid var(--edge)}
+.tbar i{background:#2e2a25!important}
+.prompt{border:1px solid rgba(236,228,212,.22);background:#0d0c0b}
+.prompt:focus-within{border-color:var(--org)}
+.prompt label{color:var(--org)}
+.prompt input::placeholder{color:#5c564e}
+.safe{color:#b5ae9f}
+.scan{color:var(--ink);border:1px solid var(--edge);font-family:var(--cond);letter-spacing:.1em;text-transform:uppercase;font-size:14px}
+.radar{border-color:rgba(236,228,212,.35)}
+.radar::after{background:conic-gradient(from 0deg,rgba(247,147,26,.8),transparent 35%)}
+.res{background:var(--panel)!important;border:1px solid var(--edge)!important;border-left:2px solid var(--c)!important}
+.res h3{font-family:var(--head);font-size:clamp(26px,3vw,34px);text-transform:none;color:var(--ink)}
+.res .st::before{border-radius:50%;width:7px;height:7px}
+.kv div{background:#0d0c0b;border-color:var(--edge)}
+.res p{color:#c9c2b4}
+.todo{background:#0d0c0b;border-left:2px solid var(--org)}
+.todo b{color:var(--org)}
+.keys div{background:transparent;border-color:var(--edge);color:#b5ae9f}
+.keys code{color:var(--org);font-size:14px}
+/* feed */
+.fhead{font-size:13px}
+.fl-list time{color:var(--org);font-family:var(--cond);letter-spacing:.1em;text-transform:uppercase;font-size:13px}
+.fl-list .t{font-family:var(--head);font-size:21px;font-weight:400;line-height:1.25}
+.fl-list a:hover{background:rgba(236,228,212,.03)}
+.fl-list .src{font-family:var(--cond);text-transform:uppercase;letter-spacing:.12em;font-size:12.5px}
+.fl-list .dev{color:var(--org)}
+.fwarn b{color:var(--ink)}
+/* actions */
+.act .k{-webkit-text-stroke:0;color:var(--org);font-family:var(--head);font-size:40px}
+.act.warn{background:var(--panel);border-color:var(--edge);border-left:2px solid var(--bad)}
+.act.warn .k,.act.warn h4{color:var(--bad)}
+.act code{color:var(--org)}
+.act h4{font-weight:600}
+/* qubit chart */
+.trk{background:transparent;border:0;border-bottom:1px solid var(--edge);background-image:repeating-linear-gradient(90deg,rgba(236,228,212,.06) 0 1px,transparent 1px 12.5%)}
+.fl{background:#3b3631}
+.fl::after{background:var(--ink);top:0;bottom:0;width:2px}
+.fl.real{background:rgba(247,147,26,.35)}
+.fl.real::after{background:var(--org)}
+.bar small{font-family:var(--cond);text-transform:uppercase;letter-spacing:.12em;font-size:12.5px}
+.ax div:last-child{font-family:var(--cond);font-size:12px;letter-spacing:.1em}
+.gap{background:transparent;border:0;border-top:1px solid var(--edge);padding:22px 0 0}
+.gap .num{color:var(--ink);font-size:clamp(40px,5vw,60px)}
+.gap p{color:#c9c2b4}
+/* exposed */
+.ring .num{color:var(--ink);font-size:clamp(36px,4.2vw,52px);white-space:nowrap}
+.ring p{color:#c9c2b4}
+/* defense */
+.def h4{font-family:var(--head);font-size:28px;text-transform:none;line-height:1.1;margin:12px 0 10px}
+.def p{color:#b9b2a4}
+.def .who{font-family:var(--cond);text-transform:uppercase;letter-spacing:.1em;font-size:12.5px;color:var(--dim);border-top:1px solid var(--edge)}
+/* myths */
+.myth .m{background:transparent;border-right:1px solid var(--edge)}
+.myth .m small{color:var(--bad)}.myth .f small{color:var(--good)}
+.myth .m p{font-family:var(--head);font-weight:400;font-size:24px;line-height:1.2;color:var(--mute);text-decoration-color:rgba(217,101,79,.7);text-decoration-thickness:1px}
+.myth .f p{color:#c9c2b4}
+/* builders */
+.bld .ic{border:0;background:none;color:var(--org);font-family:var(--cond);font-size:14px;letter-spacing:.16em;width:auto;height:auto;display:block;margin-bottom:10px}
+.bld h4{font-family:var(--head);font-weight:400;font-size:26px;line-height:1.1}
+.bld p{color:#b5ae9f}
+/* help */
+.help h4{font-family:var(--head);font-size:30px;text-transform:none;line-height:1.05}
+.help p{color:#b9b2a4}
+/* timeline */
+.tl::before{background:var(--edge)}
+.tl div::before{transform:none;border-radius:50%;width:9px;height:9px;left:-28px;top:8px;background:var(--org);border:0}
+.tl div.qq::before{background:var(--ink)}
+.tl time{color:var(--org);font-family:var(--cond);font-size:14px;letter-spacing:.12em}
+.tl .qq time{color:var(--ink)}
+.tl p{color:#c9c2b4}
+footer{border-top:1px solid var(--edge)}
+footer a{color:var(--ink)}
+.tip{font-family:var(--cond);letter-spacing:.1em;font-size:15px;color:var(--org);background:transparent;border:1px solid rgba(247,147,26,.45)}
+.srcs{text-transform:none;letter-spacing:.04em;font-size:13px}
+.srcs a{color:#8a847a}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--head)!important;letter-spacing:0!important;color:var(--ink)}
+.brand:hover{text-decoration:none}
+.glyph{width:30px;height:30px;flex:none}
+.wm{font-family:var(--head);font-size:26px;line-height:1;letter-spacing:-.01em}
+.wm i{font-style:italic;color:var(--org)}
+.by{font-family:var(--cond);font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);padding-left:12px;border-left:1px solid var(--edge);margin-left:2px}
+@media(max-width:480px){.by{display:none}.wm{font-size:23px}}
+</style>
+<script type="application/json" id="qdata">{"lastVerified": "12/07/2026", "defense": [{"tag": "prog", "label": "IN PROGRESS · 12/03/2026", "color": "o", "title": "The “Top Priority” pledge", "body": "Nine well-known developers committed to drafting a post-quantum signature scheme, its integration into Bitcoin Script, and at least one new output type by the end of 01/2027. They said they know of no concrete attacks, but “the time to act is now.”", "who": "Pieter Wuille · Matt Corallo · Antoine Poinsot · Cory Fields · Greg Sanders · Jonas Nick · Michael Ford · Murch · Tim Ruffing"}, {"tag": "draft", "label": "DRAFT BIP", "color": "", "title": "BIP-360 · Pay-to-Merkle-Root", "body": "A new soft-fork output type (bc1z…) that works like Taproot without the exposed key path. It aims to protect coins at rest. It does not add post-quantum signatures and doesn't protect keys that are already exposed, so it's a first step, not the full fix.", "who": "Hunter Beast · Ethan Heilman · Isabel Foxen Duke"}, {"tag": "draft", "label": "DRAFT SPEC · UNDER REVIEW", "color": "", "title": "SHRINCS · Hash-based signatures", "body": "A post-quantum signature scheme designed for Bitcoin. Its security rests on SHA-256, the same hash Bitcoin already relies on, and it keeps signatures small so block space isn't swamped. A 131-page security analysis came out in 11/2026, but parts still rest on unproven conjectures and its authors say it isn't ready for deployment.", "who": "conduition · Jonas Nick · Mikhail Kudinov · Oleksandr Kurbatov · Ethan Heilman · Boris Nagaev · remix7531"}, {"tag": "red", "label": "DRAFT · DEBATED", "color": "", "title": "BIP-361 · Legacy signature sunset", "body": "A phased plan to move everyone to post-quantum addresses: first block new sends to old address types, then, about two years later, stop old signatures from working. Coins that never migrate would be frozen. It's the most controversial idea on the table because it touches “lost” and Satoshi-era coins.", "who": "Jameson Lopp · Christian Papathanasiou · Ian Smith · Joe Ross · Steve Vaile · Pierre-Luc Dallaire-Demers"}, {"tag": "live", "label": "LIVE · EXPERIMENTAL", "color": "", "title": "No-fork stopgaps · QSB / PQB", "body": "StarkWare made the first quantum-safe transaction on Bitcoin mainnet in 08/2026 using hash-based tricks, with no rule change. On 12/01/2026, Fireblocks cut the cost of one such transaction from about $60 to about $3.", "who": "StarkWare (Avihu Levy) · Fireblocks (Oren Yomtov) · mined by MARA"}, {"tag": "q", "label": "TESTNET", "color": "v", "title": "BIP-360 · Running code", "body": "BTQ Technologies released a working BIP-360 implementation on its own separate “Bitcoin Quantum” testnet. It's a sandbox for testing, not Bitcoin mainnet.", "who": "BTQ Technologies"}], "timeline": [{"date": "12/03/2026", "kind": "btc", "text": "Nine Bitcoin developers make post-quantum signatures their top priority; drafts targeted for end of 01/2027."}, {"date": "12/02/2026", "kind": "q", "text": "NSA, CISA and the White House cyber office: AI labs disclosed cryptography findings; not an immediate, widespread threat; speed up the post-quantum shift."}, {"date": "12/01/2026", "kind": "btc", "text": "Fireblocks cuts the cost of a no-fork quantum-safe BTC transaction from ~$60 to ~$3."}, {"date": "11/18/2026", "kind": "btc", "text": "Blockstream researchers release a 131-page security analysis of SHRINCS and ask the community to look for flaws."}, {"date": "09/2026", "kind": "q", "text": "IonQ estimates ~19,400 trapped-ion qubits could attack a Bitcoin key in ~25.7 days per attempt."}, {"date": "08/26/2026", "kind": "btc", "text": "First draft of the SHRINCS spec (hash-based post-quantum signatures for Bitcoin) posted to the Bitcoin dev mailing list."}, {"date": "08/2026", "kind": "btc", "text": "StarkWare's QSB: first quantum-safe transaction confirmed on Bitcoin mainnet."}, {"date": "07/23/2026", "kind": "btc", "text": "Bitcoin Security Consortium launches: nine firms, including BlackRock, Coinbase, Fidelity Digital Assets and Blockstream, pledge $15M over three years, with post-quantum work first."}, {"date": "07/21/2026", "kind": "btc", "text": "Galaxy launches up to $5M in Bitcoin quantum-readiness grants."}, {"date": "06/01/2026", "kind": "btc", "text": "Brink announces its first post-quantum grant (conduition)."}, {"date": "04/24/2026", "kind": "q", "text": "Project Eleven's 1 BTC Q-Day Prize awarded for breaking a 15-bit elliptic curve key on public quantum hardware."}, {"date": "04/14/2026", "kind": "btc", "text": "BIP-361 (legacy signature sunset) published as a draft in Bitcoin's BIP repository."}, {"date": "03/31/2026", "kind": "q", "text": "Google Quantum AI: under 500,000 physical qubits could break 256-bit elliptic curves in minutes, about 20× fewer than before. A Caltech/Oratomic paper estimates ~26,000 neutral-atom qubits in ~10 days."}, {"date": "01/25/2022", "kind": "q", "text": "Webber et al.: 13 million physical qubits needed to break a Bitcoin key within a day."}]}</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- 3D qubit sphere ---------- */
+const cv=$('sphere'),cx=cv.getContext('2d');
+const N=innerWidth<700?420:720,PTS=[];
+for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),t=i*2.399963;PTS.push([Math.cos(t)*r,y,Math.sin(t)*r,Math.random()*6.28]);}
+let W,H,DPR=Math.min(devicePixelRatio||1,2);
+function fit(){const b=cv.getBoundingClientRect();W=cv.width=b.width*DPR;H=cv.height=b.height*DPR;}
+fit();const ro=new ResizeObserver(fit);ro.observe(cv);
+function rot(p,ay,ax){let[x,y,z]=p;const cy=Math.cos(ay),sy=Math.sin(ay);[x,z]=[x*cy+z*sy,-x*sy+z*cy];const c2=Math.cos(ax),s2=Math.sin(ax);[y,z]=[y*c2-z*s2,y*s2+z*c2];return[x,y,z];}
+const RINGS=[[0,1.15,0],[1.05,.5,.35],[-.9,.3,1.9]];
+function frame(t){
+  const R=Math.min(W,H)*.34,X=W/2,Y=H/2,ay=t*.00018,ax=-.35;
+  cx.clearRect(0,0,W,H);
+  /* core glow */
+  const g=cx.createRadialGradient(X,Y,0,X,Y,R*1.25);g.addColorStop(0,'rgba(247,147,26,.18)');g.addColorStop(.35,'rgba(247,147,26,.04)');g.addColorStop(1,'rgba(247,147,26,0)');
+  cx.fillStyle=g;cx.beginPath();cx.arc(X,Y,R*1.25,0,6.283);cx.fill();
+  /* orbit rings (Bloch axes) */
+  RINGS.forEach(([a,b,c],k)=>{cx.beginPath();for(let s=0;s<=64;s++){const th=s/64*6.283;let p=[Math.cos(th)*1.32,0,Math.sin(th)*1.32];p=rot(p,b,a);p=rot(p,ay*(k%2?-1.4:1)+c,ax);const pr=3/(3+p[2]);const px=X+p[0]*R*pr,py=Y+p[1]*R*pr;s?cx.lineTo(px,py):cx.moveTo(px,py);}
+    cx.strokeStyle='rgba(236,228,212,.13)';cx.lineWidth=DPR;cx.stroke();
+    const th=t*.0009*(k+1)+k*2;let e=[Math.cos(th)*1.32,0,Math.sin(th)*1.32];e=rot(e,b,a);e=rot(e,ay*(k%2?-1.4:1)+c,ax);const pr=3/(3+e[2]);
+    cx.fillStyle=k===0?'#F7931A':'#ece4d4';cx.beginPath();cx.arc(X+e[0]*R*pr,Y+e[1]*R*pr,2.6*DPR*pr,0,6.283);cx.fill();cx.shadowBlur=0;});
+  /* lattice points */
+  const P=PTS.map(p=>{const q=rot(p,ay,ax);return[q[0],q[1],q[2],p[3]];}).sort((a,b)=>b[2]-a[2]);
+  for(const[x,y,z,ph]of P){const pr=3/(3+z),d=(1-z)/2,tw=.55+.45*Math.sin(t*.002+ph);
+    cx.fillStyle=`rgba(236,228,212,${(.08+.62*d)*(.75+.25*tw)})`;cx.beginPath();cx.arc(X+x*R*pr,Y+y*R*pr,(.6+1.5*d)*DPR*pr,0,6.283);cx.fill();}
+  /* core */
+  const cr=R*.3;const cg=cx.createRadialGradient(X-cr*.3,Y-cr*.3,cr*.1,X,Y,cr);cg.addColorStop(0,'#f9a640');cg.addColorStop(1,'#d97a0c');
+  cx.shadowColor='rgba(247,147,26,.35)';cx.shadowBlur=24*DPR;cx.fillStyle=cg;cx.beginPath();cx.arc(X,Y,cr,0,6.283);cx.fill();cx.shadowBlur=0;
+  cx.fillStyle='#1a0c00';cx.font=`${cr*1.15}px 'Instrument Serif', Georgia, serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText('₿',X,Y+cr*.04);
+  if(!RM)requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ---------- live BTC price ---------- */
+let BTCUSD=null;
+fetch('https://mempool.space/api/v1/prices').then(r=>r.json()).then(j=>{if(j&&j.USD){BTCUSD=j.USD;$('btc').textContent='$'+Math.round(j.USD).toLocaleString('en-US');}}).catch(()=>{});
+
+/* ---------- bit bar: 64 squares × 4 bits; 15 bits ≈ 3.75 squares ---------- */
+$('bitbar').innerHTML=Array.from({length:64},(_,i)=>`<i class="${i<4?'on':''}"${i===3?' style="opacity:.75"':''}></i>`).join('');
+
+/* ---------- countdown ---------- */
+const T=Date.UTC(2027,0,31,23,59,59),pad=n=>String(n).padStart(2,'0');
+function tick(){let s=Math.max(0,Math.floor((T-Date.now())/1000));const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;
+  $('cd-d').textContent=d;$('cd-h').textContent=pad(h);$('cd-m').textContent=pad(m);$('cd-s').textContent=pad(s);}
+tick();setInterval(tick,1000);
+
+/* ---------- qubit bars (log10 scale, 1 … 1e8) ---------- */
+const BARS=[
+  {lab:"Google Willow chip",sub:"REAL HARDWARE",v:105,real:true,txt:"105"},
+  {lab:"IonQ · 09/2026",sub:"TRAPPED ION · ~25.7 DAYS",v:19397,txt:"19.4K"},
+  {lab:"Caltech/Oratomic · 03/2026",sub:"NEUTRAL ATOM · ~10 DAYS",v:26000,txt:"26K"},
+  {lab:"Google Quantum AI · 03/2026",sub:"SUPERCONDUCTING · MINUTES",v:500000,txt:"<500K"},
+  {lab:"Webber et al. · 01/2022",sub:"SUPERCONDUCTING · ~1 DAY",v:13000000,txt:"13M"}
+];
+$('bars').innerHTML=BARS.map(b=>{const w=(Math.log10(b.v)/8*100).toFixed(1);return`<div class="bar"><div><b>${b.lab}</b><small>${b.sub}</small></div><div class="trk"><div class="fl ${b.real?'real':''}" data-w="${w}"></div><span class="vl" data-w="${w}" style="left:0;color:${b.real?'var(--org)':'var(--ink)'}">${b.txt}</span></div></div>`;}).join('');
+
+/* ---------- reveal on scroll ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');
+  el.querySelectorAll('.fl').forEach(f=>f.style.width=f.dataset.w+'%');
+  el.querySelectorAll('.vl').forEach(f=>{const w=+f.dataset.w;f.style.left=(w>78?'auto':w+'%');if(w>78){f.style.right='10px';f.style.color='var(--ink)';}});
+  const a=el.querySelector('#arc');if(a)a.setAttribute('stroke-dasharray',(6.9/21*502.65).toFixed(1)+' 503');
+  io.unobserve(el);}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* ---------- helpers ---------- */
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https?:\/\//i.test(u)?u:'#';
+const ago=ts=>{if(!ts)return'recent';const m=Math.max(1,Math.round((Date.now()-ts)/60000));if(m<60)return m+'m ago';const h=Math.round(m/60);if(h<48)return h+'h ago';const d=new Date(ts);return String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0')+'/'+d.getFullYear();};
+
+/* ---------- verified data (inline; updated daily after fact-checking) ---------- */
+try{
+  const d=JSON.parse(document.getElementById('qdata').textContent);
+  document.querySelectorAll('.vdate').forEach(e=>e.textContent=d.lastVerified||'');
+  $('def').innerHTML=(d.defense||[]).map(c=>`<div class="pnl ${esc(c.color)} def"><span class="tag t-${esc(c.tag)}">${esc(c.label)}</span><h4>${esc(c.title)}</h4><p>${esc(c.body)}</p><p class="who">${esc(c.who)}</p></div>`).join('');
+  $('tl').innerHTML=(d.timeline||[]).map(t=>`<div class="${t.kind==='q'?'qq':''}"><time>${esc(t.date)}</time><p>${esc(t.text)}</p></div>`).join('');
+}catch(e){$('tl').textContent='Couldn\'t load the timeline.';}
+
+/* ---------- live wire (auto, unverified) via rss2json ---------- */
+const FEEDS=[
+  {url:'https://news.google.com/rss/search?q=bitcoin+quantum+when:14d&hl=en-US&gl=US&ceid=US:en',news:true},
+  {url:'https://news.google.com/rss/search?q=bitcoin+%22post-quantum%22+when:14d&hl=en-US&gl=US&ceid=US:en',news:true},
+  {url:'https://delvingbitcoin.org/latest.rss',dev:true,name:'Delving Bitcoin'},
+  {url:'https://bitcoinops.org/feed.xml',dev:true,name:'Bitcoin Optech'}
+];
+const TOPIC=/quantum|post-?quantum|\bpqc?\b|shrincs|p2mr|bip[- ]?36[01]|hash-based sig|q-day|shor'?s|qubit|lattice/i;
+const BTCW=/bitcoin|\bbtc\b|satoshi/i;
+const ALT=/ethereum|\beth\b|ether\b|solana|\bsol\b|xrp|ripple|cardano|algorand|tron|dogecoin|altcoin|memecoin|stellar|hedera|\bqrl\b|quantum resistant ledger/i;
+const SPAM=/price prediction|could hit \$|will reach \$|presale|airdrop|best crypto to buy/i;
+const strip=h=>{const t=document.createElement('div');t.innerHTML=String(h||'');return(t.textContent||'').replace(/\s+/g,' ').trim();};
+async function feed(f){
+  try{
+    const r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(f.url));
+    if(!r.ok)return[];const j=await r.json();if(j.status!=='ok')return[];
+    return(j.items||[]).map(it=>{
+      let title=strip(it.title),src=f.name||'News';
+      if(f.news){const m=title.match(/^(.*)\s+-\s+([^-]{2,60})$/);if(m){title=m[1];src=m[2];}}
+      const desc=f.dev?strip(it.description).slice(0,600):'';
+      const ts=Date.parse(String(it.pubDate||'').replace(' ','T')+'Z');
+      return{title:title.slice(0,220),link:it.link,source:src.slice(0,60),ts:isNaN(ts)?0:ts,dev:!!f.dev,hay:title+' '+desc};
+    }).filter(i=>i.title&&/^https?:\/\//.test(i.link)&&TOPIC.test(i.hay)&&(!f.news||BTCW.test(i.title))&&!ALT.test(i.title)&&!SPAM.test(i.title));
+  }catch(e){return[];}
+}
+async function loadNews(){
+  const KEY='qdw-news-v1';
+  try{const c=JSON.parse(localStorage.getItem(KEY)||'null');if(c&&Date.now()-c.updated<30*60*1000&&c.items.length)return c;}catch(e){}
+  const lists=await Promise.all(FEEDS.map(feed));const seen=new Set(),cut=Date.now()-30*864e5;
+  const items=lists.flat().filter(i=>!i.ts||i.ts>cut).sort((a,b)=>b.ts-a.ts).filter(i=>{const k=i.title.toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,60);if(seen.has(k))return false;seen.add(k);return true;}).slice(0,14).map(({hay,...r})=>r);
+  const out={updated:Date.now(),items};
+  if(items.length){try{localStorage.setItem(KEY,JSON.stringify(out));}catch(e){}}
+  return out;
+}
+loadNews().then(d=>{
+  const it=d.items||[];
+  $('fupd').textContent='updated '+ago(d.updated);
+  if(!it.length){$('flist').innerHTML='<li class="empty">The live feed couldn\'t load right now, or there are no new Bitcoin quantum headlines. Refresh in a minute.</li>';$('ttr').innerHTML='<span>No fresh headlines right now. Verified updates are below.</span>';return;}
+  $('flist').innerHTML=it.map(i=>`<li><a href="${esc(safeUrl(i.link))}" target="_blank" rel="noopener"><time>${esc(ago(i.ts))}</time><span class="t">${esc(i.title)}</span><span class="src ${i.dev?'dev':''}">${esc(i.source)}</span></a></li>`).join('');
+  const row=it.slice(0,10).map(i=>`<a href="${esc(safeUrl(i.link))}" target="_blank" rel="noopener"><em>${esc(i.source)}</em>${esc(i.title)}</a>`).join('');
+  const tr=$('ttr');tr.innerHTML=row+row;tr.style.setProperty('--dur',Math.max(40,it.slice(0,10).length*9)+'s');tr.classList.add('run');
+});
+
+/* ---------- exposure scanner ---------- */
+function addrType(a){
+  if(/^bc1p[02-9ac-hj-np-z]{58}$/.test(a))return'taproot';
+  if(/^bc1q[02-9ac-hj-np-z]{38}$/.test(a))return'p2wpkh';
+  if(/^bc1q[02-9ac-hj-np-z]{58}$/.test(a))return'p2wsh';
+  if(/^bc1z[02-9ac-hj-np-z]{58}$/.test(a))return'p2mr';
+  if(/^1[1-9A-HJ-NP-Za-km-z]{25,34}$/.test(a))return'p2pkh';
+  if(/^3[1-9A-HJ-NP-Za-km-z]{25,34}$/.test(a))return'p2sh';
+  return null;
+}
+const TN={taproot:'Taproot · bc1p',p2wpkh:'SegWit · bc1q',p2wsh:'SegWit script · bc1q',p2pkh:'Legacy · 1…',p2sh:'Script · 3…'};
+async function lookup(a){
+  for(const api of['https://mempool.space/api','https://blockstream.info/api']){
+    try{const r=await fetch(api+'/address/'+encodeURIComponent(a));if(r.ok)return await r.json();if(r.status===400)throw new Error('bad');}catch(e){if(e.message==='bad')throw e;}
+  }
+  throw new Error('net');
+}
+function out(cls,status,title,kv,body,todo){
+  $('result').innerHTML=`<div class="res ${cls}"><div class="st">${status}</div><h3>${title}</h3>`+
+   (kv?`<div class="kv">${kv.map(([k,v])=>`<div><small>${k}</small><span>${v}</span></div>`).join('')}</div>`:'')+
+   `<p>${body}</p>`+(todo?`<div class="todo"><b>NEXT STEP</b>${todo}</div>`:'')+`</div>`;
+}
+async function scan(){
+  let a=$('addr').value.trim();if(!a)return;
+  if(a.split(/\s+/).length>=11){$('addr').value='';out('red','STOP','That looks like a seed phrase',null,'Never type your seed words into any website. If you pasted real seed words anywhere online, move your funds to a new wallet right away.',null);return;}
+  if(/^bc1/i.test(a))a=a.toLowerCase();
+  const t=addrType(a);
+  if(!t){out('gray','INPUT ERROR','Not a valid mainnet address',null,'Paste a Bitcoin address starting with 1, 3, bc1q or bc1p.',null);return;}
+  if(t==='p2mr'){out('gray','NOT LIVE','P2MR isn\'t active on Bitcoin yet',null,'bc1z addresses are part of the BIP-360 draft and are not active on mainnet. Don\'t send funds to one.',null);return;}
+  $('result').innerHTML='<div class="scan"><span class="radar"></span><span>Scanning the blockchain for exposed public keys…</span></div>';
+  let j;const wait=new Promise(r=>setTimeout(r,900));
+  try{[j]=await Promise.all([lookup(a),wait]);}catch(e){out('gray','ERROR',e.message==='bad'?'Address not recognized':'Couldn\'t reach the blockchain API',null,e.message==='bad'?'Double-check the address and try again.':'Check your connection or try again in a minute.',null);return;}
+  const cs=j.chain_stats||{},ms=j.mempool_stats||{};
+  const bal=Math.max(0,(cs.funded_txo_sum||0)+(ms.funded_txo_sum||0)-(cs.spent_txo_sum||0)-(ms.spent_txo_sum||0));
+  const spends=(cs.spent_txo_count||0)+(ms.spent_txo_count||0),txs=(cs.tx_count||0)+(ms.tx_count||0);
+  const kv=[['TYPE',TN[t]],['BALANCE',(bal/1e8).toLocaleString('en-US',{maximumFractionDigits:8})+' BTC'],['VALUE',BTCUSD?'$'+Math.round(bal/1e8*BTCUSD).toLocaleString('en-US'):'—']];
+  const sc=(t==='p2sh'||t==='p2wsh');
+  if(txs===0)return out('green','SECURE','Unused address · key hidden',kv,'This address has never been used, so nothing about its key is on-chain.'+(t==='taproot'?' Note: once coins land on a Taproot address, a form of the public key is visible.':''),'Use it once, then use a fresh address for the next payment.');
+  if(t==='taproot'){
+    if(bal>0)return out('amber','KEY VISIBLE','Key on-chain by design',kv,'Taproot outputs include a form of the public key. A future large quantum computer could target it. Nothing can do this today.','No rush. For long-term cold storage, you can move to a fresh, never-used bc1q address. Watch for post-quantum addresses once the upgrade ships.');
+    return out('gray','EMPTY','Empty Taproot address',kv,'Nothing is at risk here right now. Its key is visible, so don\'t reuse it.','Don\'t send new funds to this address.');}
+  if(spends>0&&bal>0)return out('red','EXPOSED','Public key exposed · coins still here',kv,'Coins have been spent from this address before, which revealed its public key'+(sc?' (and its script, such as multisig keys)':'')+'. The remaining balance sits behind a key that is already public. Nothing can break it today, but this is exactly what a future quantum attack would target.','Send the remaining balance to a brand-new address from your own wallet, and stop reusing this one.');
+  if(spends>0)return out('gray','EMPTY','Exposed but empty',kv,'This address has spent before, so its key is public, but it holds no coins. Nothing is at risk.','Don\'t send new funds to this address. Use fresh addresses.');
+  out('green','SECURE','Key hidden · looking good',kv,'Coins arrived here but have never been spent, so the public key'+(sc?' and script are':' is')+' still hidden behind a hash. This is the best setup available today.','When you spend, send the full balance out (your wallet puts the change on a new address). Don\'t receive to this address again afterward.');
+}
+$('go').addEventListener('click',scan);
+$('addr').addEventListener('keydown',e=>{if(e.key==='Enter')scan();});
+
+/* ---------- share + tip ---------- */
+$('share').addEventListener('click',()=>{
+  const t='Can quantum or AI break Bitcoin? Not today.\n\nScan your address for quantum exposure, track the race, and see who is building Bitcoin\'s defense:';
+  window.open('https://x.com/intent/tweet?text='+encodeURIComponent(t)+'&url='+encodeURIComponent(location.href.split('#')[0]),'_blank','noopener');
+});
+$('tip').addEventListener('click',()=>{if(navigator.clipboard)navigator.clipboard.writeText('onlysat@strike.me').then(()=>{$('tip').textContent='✓ Copied';setTimeout(()=>$('tip').textContent='⚡ onlysat@strike.me',1800);}).catch(()=>{});});
+}
+</script>
+</body>
+</html>
